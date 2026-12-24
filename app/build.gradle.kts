@@ -22,9 +22,17 @@ android {
     buildTypes {
         release {
             optimization {
+                // 必须让整个程序一起优化。只优化库、不优化应用类会让 R8 重打包后
+                // 出现包私有父类跨包不可访问，启动时直接 IllegalAccessError。
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
+        }
+        // 与 release 使用相同优化，仅允许 adb 性能采样并用本地 debug 密钥安装。
+        // 正式 release 仍保持原签名与发布配置。
+        create("benchmark") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            isProfileable = true
         }
     }
     compileOptions {

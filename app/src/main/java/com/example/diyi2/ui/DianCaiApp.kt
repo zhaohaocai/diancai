@@ -1,7 +1,6 @@
 package com.example.diyi2.ui
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -9,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -36,24 +36,28 @@ fun DianCaiApp() {
 
     BackHandler(enabled = state.screen != Screen.Menu) { state.back() }
 
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+    // 根 Surface 同时提供背景色和默认内容色。只用 Box.background 时，
+    // 未显式指定 color 的 Text 会回退为默认黑色，深色模式下就看不见。
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background,
+        contentColor = MaterialTheme.colorScheme.onBackground
     ) {
-        when (val screen = state.screen) {
-            Screen.Menu -> MenuScreen(state)
-            is Screen.Detail -> DishDetailScreen(state, screen.dishId) { state.back() }
-            Screen.Cart -> CartScreen(state)
-            Screen.Ingredients -> IngredientScreen(state)
-        }
+        Box(Modifier.fillMaxSize()) {
+            when (val screen = state.screen) {
+                Screen.Menu -> MenuScreen(state)
+                is Screen.Detail -> DishDetailScreen(state, screen.dishId) { state.back() }
+                Screen.Cart -> CartScreen(state)
+                Screen.Ingredients -> IngredientScreen(state)
+            }
 
-        SnackbarHost(
-            hostState = snackbar,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .navigationBarsPadding()
-                .padding(bottom = 96.dp, start = 16.dp, end = 16.dp)
-        )
+            SnackbarHost(
+                hostState = snackbar,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .navigationBarsPadding()
+                    .padding(bottom = 96.dp, start = 16.dp, end = 16.dp)
+            )
+        }
     }
 }

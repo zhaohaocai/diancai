@@ -20,7 +20,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.example.diyi2.domain.MergedIngredient
 import com.example.diyi2.ui.components.EmptyState
@@ -106,6 +105,18 @@ private fun IngredientRow(
     checked: Boolean,
     onToggle: () -> Unit
 ) {
+    // 已买只降低文字存在感，不再用删除线把中文和用量切开。
+    val nameColor = if (checked) {
+        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f)
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
+    val amountColor = if (checked) {
+        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.58f)
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
     Row(
         Modifier
             .fillMaxWidth()
@@ -125,16 +136,13 @@ private fun IngredientRow(
             Text(
                 ing.name,
                 style = MaterialTheme.typography.bodyLarge,
-                color = if (checked) MaterialTheme.colorScheme.onSurfaceVariant
-                else MaterialTheme.colorScheme.onSurface,
-                textDecoration = if (checked) TextDecoration.LineThrough else null
+                color = nameColor
             )
             Spacer(Modifier.height(1.dp))
             Text(
                 ing.amountText,
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textDecoration = if (checked) TextDecoration.LineThrough else null
+                color = amountColor
             )
         }
         Spacer(Modifier.height(0.dp))

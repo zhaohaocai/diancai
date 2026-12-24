@@ -33,7 +33,7 @@ V1 是按膳食指南算配餐，这一版换成点菜软件：**一本带照片
 ### 4. 所需食材（从购物单二级进入）
 
 - 把已点菜的食材按名字合并；单位一致直接给总数（两道菜各要 2 个番茄 → **5 个**），单位不同才写成「1 条 + 300g」。
-- 买一样勾一样，勾过整行变灰带删除线；顶部「已买 3 / 5」。
+- 买一样勾一样，勾过保留勾选框，文字柔和变淡，不使用删除线；顶部「已买 3 / 5」。
 - 「清水 / 开水 / 水淀粉」这类不用买的自动过滤。
 - 勾选状态和购物单一起存在本地，杀掉 App 重开还在。
 
@@ -48,6 +48,21 @@ V1 是按膳食指南算配餐，这一版换成点菜软件：**一本带照片
 - APK：`app\build\outputs\apk\debug\app-debug.apk`（约 30MB，其中 1.4MB 是 28 张菜品照）
 - 装到手机：`adb install -r app-debug.apk`
 - `minSdk = targetSdk = compileSdk = 37`，Android 17 可直接装；V1 与本版可同装。
+
+### 优化构建与性能验证
+
+Debug 适合开发，但不适合判断发布后的顺滑度。项目另有不用于正式发布的 `benchmark` 构建：继承 Release 优化，允许 adb 性能采样，并使用本地 debug 密钥签名。
+
+```powershell
+& "E:\DiYiGe-v2\gradlew.bat" -p E:\DiYiGe-v2 :app:assembleBenchmark
+& "E:\DiYiGe-v2\performance\Measure-Smoothness.ps1" -Variant benchmark -Runs 3 -Install
+```
+
+- Benchmark APK：`app\build\outputs\apk\benchmark\app-benchmark.apk`。
+- 同一脚本也支持 `-Variant debug`，便于在固定真机、固定滑动动作下做公平对比。
+- 本次真机结果：Debug 冷启动中位数 551ms、卡顿率 14.30%；Benchmark 为 158ms、0.05%。
+- 完整数据与限制见 `performance/顺滑度对照报告.md`。
+- Release 使用标准全程序 R8 优化；不要再把优化范围单独限制在 Kotlin/AndroidX 库，否则可能因包私有类跨包访问而在启动时闪退。
 
 ---
 
@@ -119,7 +134,7 @@ com/example/diyi2/
 4. **价格排版**：`¥` 小一号、数字大一号加粗，等宽字形，数量变化时不跳。
 5. **底部悬浮条**：把「已选几样、多少钱」和主按钮钉在拇指区，随时可结。
 6. **沉浸式详情**：大图顶到状态栏 + 内容卡圆角上盖，返回按钮浮在图上是半透明白圆。
-7. **微交互**：按下缩到 0.97、图片淡入、勾选划线 —— 只做这三个，做多了反而廉价。
+7. **微交互**：按下缩到 0.97、图片淡入、勾选后文字柔和变淡 —— 只做这三个，做多了反而廉价。
 8. **留白与细线**：卡片之间 12dp、页边 16dp、分隔线 0.5dp，靠留白分层而不是阴影。
 
 ---
