@@ -1,0 +1,59 @@
+package com.example.diyi2.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+
+/**
+ * 路由就四页，用 when 足够，不引导航库。
+ */
+@Composable
+fun DianCaiApp() {
+    val context = LocalContext.current
+    val state = remember { AppState(context) }
+    val snackbar = remember { SnackbarHostState() }
+
+    val message = state.message
+    LaunchedEffect(message) {
+        if (message == null) return@LaunchedEffect
+        // 先显示完再清空，否则 key 变了协程被取消，提示永远不出现
+        snackbar.showSnackbar(message)
+        state.messageShown()
+    }
+
+    BackHandler(enabled = state.screen != Screen.Menu) { state.back() }
+
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        when (val screen = state.screen) {
+            Screen.Menu -> MenuScreen(state)
+            is Screen.Detail -> DishDetailScreen(state, screen.dishId) { state.back() }
+            Screen.Cart -> CartScreen(state)
+            Screen.Ingredients -> IngredientScreen(state)
+        }
+
+        SnackbarHost(
+            hostState = snackbar,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(bottom = 96.dp, start = 16.dp, end = 16.dp)
+        )
+    }
+}

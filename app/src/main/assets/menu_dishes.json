@@ -1,0 +1,587 @@
+{
+  "version": 2,
+  "dishes": [
+    {
+      "id": "s01",
+      "name": "白米饭",
+      "category": "staple",
+      "price": 3,
+      "image": "dishes/s01.jpg",
+      "intro": "新米蒸出来粒粒分明，什么菜都能配。一个人 150g 生米刚好一碗半。",
+      "tags": ["无油", "管饱"],
+      "cookMinutes": 30,
+      "ingredients": [
+        {"name": "大米", "amount": "150g"},
+        {"name": "清水", "amount": "适量"}
+      ],
+      "steps": [
+        "大米淘洗两遍，别搓，冲掉表面浮粉即可",
+        "米和水按 1:1.2 下锅，浸泡 20 分钟",
+        "电饭煲standard模式，跳闸后再焖 5 分钟"
+      ]
+    },
+    {
+      "id": "s02",
+      "name": "番茄鸡蛋面",
+      "category": "staple",
+      "price": 16,
+      "image": "dishes/s02.jpg",
+      "intro": "番茄炒到出沙，汤汁挂在面上，酸香开胃，十五分钟能上桌。",
+      "tags": ["快手", "开胃"],
+      "cookMinutes": 15,
+      "ingredients": [
+        {"name": "挂面", "amount": "120g"},
+        {"name": "番茄", "amount": "2 个"},
+        {"name": "鸡蛋", "amount": "2 个"},
+        {"name": "小葱", "amount": "1 根"}
+      ],
+      "steps": [
+        "鸡蛋加一点盐打散，热锅炒到半凝固盛出",
+        "番茄切块下锅炒出沙，加两碗水煮开",
+        "下面条煮到断生，倒回鸡蛋，调盐撒葱花"
+      ]
+    },
+    {
+      "id": "s03",
+      "name": "葱油拌面",
+      "category": "staple",
+      "price": 14,
+      "image": "dishes/s03.jpg",
+      "intro": "小葱在油里慢慢炸到焦香，一勺酱油拌开，简单但很上头。",
+      "tags": ["家常", "省事"],
+      "cookMinutes": 20,
+      "ingredients": [
+        {"name": "细面", "amount": "120g"},
+        {"name": "小葱", "amount": "6 根"},
+        {"name": "生抽", "amount": "2 勺"},
+        {"name": "老抽", "amount": "半勺"}
+      ],
+      "steps": [
+        "小葱切段，冷油下锅小火炸到葱段发黄发脆",
+        "捞出葱段，把生抽老抽和一点糖倒进葱油里煮开",
+        "面煮熟捞出，淋两勺葱油拌匀，撒上葱段"
+      ]
+    },
+    {
+      "id": "s04",
+      "name": "扬州炒饭",
+      "category": "staple",
+      "price": 18,
+      "image": "dishes/s04.jpg",
+      "intro": "隔夜饭最合适，粒粒裹上蛋液，配虾仁和火腿丁，一锅就是一顿。",
+      "tags": ["一锅出", "管饱"],
+      "cookMinutes": 20,
+      "ingredients": [
+        {"name": "隔夜米饭", "amount": "2 碗"},
+        {"name": "鸡蛋", "amount": "2 个"},
+        {"name": "虾仁", "amount": "80g"},
+        {"name": "火腿丁", "amount": "50g"},
+        {"name": "青豆", "amount": "40g"}
+      ],
+      "steps": [
+        "虾仁用盐和料酒抓一下，滑油盛出",
+        "蛋液倒进米饭里抓匀，下锅大火炒散",
+        "加火腿、青豆和虾仁，调盐和白胡椒，炒到干香"
+      ]
+    },
+    {
+      "id": "s05",
+      "name": "小米南瓜粥",
+      "category": "staple",
+      "price": 8,
+      "image": "dishes/s05.jpg",
+      "intro": "南瓜煮化在粥里，自带甜味，胃不舒服的时候最想喝这一碗。",
+      "tags": ["养胃", "清淡"],
+      "cookMinutes": 35,
+      "ingredients": [
+        {"name": "小米", "amount": "80g"},
+        {"name": "南瓜", "amount": "200g"},
+        {"name": "清水", "amount": "1000ml"}
+      ],
+      "steps": [
+        "小米淘洗干净，南瓜去皮切小块",
+        "一起下锅大火煮开，转小火煮 25 分钟",
+        "期间搅两下防粘底，煮到南瓜化开即可"
+      ]
+    },
+    {
+      "id": "s06",
+      "name": "猪肉白菜饺子",
+      "category": "staple",
+      "price": 22,
+      "image": "dishes/s06.jpg",
+      "intro": "白菜剁碎挤干水，和三分肥七分瘦的肉馅拌在一起，一咬一包汤。",
+      "tags": ["管饱", "家常"],
+      "cookMinutes": 60,
+      "ingredients": [
+        {"name": "饺子皮", "amount": "30 张"},
+        {"name": "猪前腿肉", "amount": "300g"},
+        {"name": "大白菜", "amount": "半颗"},
+        {"name": "姜末", "amount": "10g"}
+      ],
+      "steps": [
+        "白菜剁碎加盐杀水，挤干",
+        "肉馅加姜末、生抽、盐，顺一个方向搅上劲",
+        "拌入白菜，包好后水开下锅，点两次凉水浮起即可"
+      ]
+    },
+    {
+      "id": "p01",
+      "name": "清蒸鲈鱼",
+      "category": "protein",
+      "price": 38,
+      "image": "dishes/p01.jpg",
+      "intro": "一斤出头的鲈鱼，水开后八分钟，只淋一勺豉油，鲜味全在鱼肉里。",
+      "tags": ["少油", "高蛋白"],
+      "cookMinutes": 15,
+      "ingredients": [
+        {"name": "鲈鱼", "amount": "1 条（约 500g）"},
+        {"name": "姜", "amount": "4 片"},
+        {"name": "小葱", "amount": "2 根"},
+        {"name": "蒸鱼豉油", "amount": "2 勺"}
+      ],
+      "steps": [
+        "鱼身两面划刀，抹薄盐，鱼腹塞姜片",
+        "水开后大火蒸 8 分钟，关火焖 2 分钟",
+        "倒掉盘里的汤水，铺葱丝淋豉油，浇一勺热油"
+      ]
+    },
+    {
+      "id": "p02",
+      "name": "红烧肉",
+      "category": "protein",
+      "price": 42,
+      "image": "dishes/p02.jpg",
+      "intro": "五花肉先煸出油再慢炖，冰糖上色，肥的部分入口就化。",
+      "tags": ["下饭", "硬菜"],
+      "cookMinutes": 70,
+      "ingredients": [
+        {"name": "五花肉", "amount": "500g"},
+        {"name": "冰糖", "amount": "25g"},
+        {"name": "生姜", "amount": "4 片"},
+        {"name": "八角", "amount": "2 颗"}
+      ],
+      "steps": [
+        "五花肉切麻将块，冷水下锅焯水，捞出擦干",
+        "锅里少油炒冰糖到琥珀色，下肉块翻炒上色",
+        "加姜片八角、生抽老抽和热水，小火炖 50 分钟收汁"
+      ]
+    },
+    {
+      "id": "p03",
+      "name": "宫保鸡丁",
+      "category": "protein",
+      "price": 32,
+      "image": "dishes/p03.jpg",
+      "intro": "鸡腿肉丁滑嫩，花生米最后下，酸甜里带一点糊辣香。",
+      "tags": ["下饭", "微辣"],
+      "cookMinutes": 25,
+      "ingredients": [
+        {"name": "鸡腿肉", "amount": "350g"},
+        {"name": "花生米", "amount": "60g"},
+        {"name": "干辣椒", "amount": "6 个"},
+        {"name": "花椒", "amount": "1 小把"}
+      ],
+      "steps": [
+        "鸡腿肉切丁，用盐、料酒、淀粉抓匀腌 10 分钟",
+        "调碗汁：醋、糖、生抽、淀粉和半碗水",
+        "热油滑散鸡丁，下干辣椒花椒炒香，倒碗汁收浓，撒花生米"
+      ]
+    },
+    {
+      "id": "p04",
+      "name": "可乐鸡翅",
+      "category": "protein",
+      "price": 28,
+      "image": "dishes/p04.jpg",
+      "intro": "不用炒糖色，一罐可乐收出油亮的酱汁，厨房新手也很难翻车。",
+      "tags": ["新手友好", "下饭"],
+      "cookMinutes": 30,
+      "ingredients": [
+        {"name": "鸡中翅", "amount": "10 个"},
+        {"name": "可乐", "amount": "330ml"},
+        {"name": "姜片", "amount": "3 片"},
+        {"name": "生抽", "amount": "2 勺"}
+      ],
+      "steps": [
+        "鸡翅两面划刀，冷水下锅焯水去腥",
+        "锅里少油把鸡翅煎到两面金黄",
+        "倒入可乐没过鸡翅，加姜片生抽，大火收汁到浓稠"
+      ]
+    },
+    {
+      "id": "p05",
+      "name": "鱼香肉丝",
+      "category": "protein",
+      "price": 28,
+      "image": "dishes/p05.jpg",
+      "intro": "没有鱼，靠泡椒、糖醋和蒜末调出鱼香味，配米饭能多吃一碗。",
+      "tags": ["下饭", "微辣"],
+      "cookMinutes": 25,
+      "ingredients": [
+        {"name": "猪里脊", "amount": "250g"},
+        {"name": "木耳", "amount": "50g"},
+        {"name": "胡萝卜", "amount": "半根"},
+        {"name": "泡椒", "amount": "3 个"}
+      ],
+      "steps": [
+        "里脊切丝，用盐、料酒、淀粉腌 10 分钟",
+        "木耳胡萝卜切丝，调糖醋汁备用",
+        "滑散肉丝盛出，炒香泡椒蒜末，下配菜和肉丝，倒汁收浓"
+      ]
+    },
+    {
+      "id": "p06",
+      "name": "黑椒牛柳",
+      "category": "protein",
+      "price": 45,
+      "image": "dishes/p06.jpg",
+      "intro": "牛柳大火快煎，外面焦香里面还嫩，黑胡椒汁裹得满满的。",
+      "tags": ["高蛋白", "快手"],
+      "cookMinutes": 20,
+      "ingredients": [
+        {"name": "牛里脊", "amount": "300g"},
+        {"name": "洋葱", "amount": "半个"},
+        {"name": "黑胡椒碎", "amount": "1 勺"},
+        {"name": "蚝油", "amount": "1 勺"}
+      ],
+      "steps": [
+        "牛柳切条，用生抽、淀粉和一点油腌 15 分钟",
+        "锅烧到冒烟，下牛柳大火快炒到变色盛出",
+        "炒洋葱，倒回牛柳，加黑胡椒和蚝油翻匀"
+      ]
+    },
+    {
+      "id": "p07",
+      "name": "白灼虾",
+      "category": "protein",
+      "price": 48,
+      "image": "dishes/p07.jpg",
+      "intro": "水里加姜葱和一勺料酒，虾变红就捞，蘸点豉油，鲜甜得不用调味。",
+      "tags": ["少油", "高蛋白"],
+      "cookMinutes": 12,
+      "ingredients": [
+        {"name": "基围虾", "amount": "500g"},
+        {"name": "姜", "amount": "4 片"},
+        {"name": "小葱", "amount": "2 根"},
+        {"name": "蒸鱼豉油", "amount": "2 勺"}
+      ],
+      "steps": [
+        "虾剪须开背，挑掉虾线",
+        "水开下姜葱和料酒，倒虾煮到全部变红约 2 分钟",
+        "捞出过一下凉白开，配豉油姜丝蘸碟"
+      ]
+    },
+    {
+      "id": "p08",
+      "name": "蒜香排骨",
+      "category": "protein",
+      "price": 42,
+      "image": "dishes/p08.jpg",
+      "intro": "蒜末腌透再炸，外壳酥，咬开还有肉汁，蒜香压不住。",
+      "tags": ["硬菜", "下饭"],
+      "cookMinutes": 45,
+      "ingredients": [
+        {"name": "肋排", "amount": "500g"},
+        {"name": "大蒜", "amount": "1 头"},
+        {"name": "生抽", "amount": "2 勺"},
+        {"name": "淀粉", "amount": "2 勺"}
+      ],
+      "steps": [
+        "排骨剁小段，用蒜末、生抽、盐和淀粉腌 30 分钟",
+        "油温六成热下排骨，中小火炸 6 分钟捞出",
+        "升高油温复炸 1 分钟，撒蒜酥出锅"
+      ]
+    },
+    {
+      "id": "p09",
+      "name": "回锅肉",
+      "category": "protein",
+      "price": 32,
+      "image": "dishes/p09.jpg",
+      "intro": "二刀肉煮到七分熟再回锅，豆瓣酱一炒，肥肉卷成灯盏窝。",
+      "tags": ["下饭", "微辣"],
+      "cookMinutes": 35,
+      "ingredients": [
+        {"name": "五花肉", "amount": "300g"},
+        {"name": "蒜苗", "amount": "3 根"},
+        {"name": "郫县豆瓣", "amount": "1 勺"},
+        {"name": "豆豉", "amount": "1 小勺"}
+      ],
+      "steps": [
+        "整块五花肉冷水下锅，加姜葱煮 20 分钟，捞出晾凉切薄片",
+        "锅里少油下肉片煸到微卷出油",
+        "下豆瓣豆豉炒出红油，加蒜苗段翻两下出锅"
+      ]
+    },
+    {
+      "id": "v01",
+      "name": "蒜蓉油麦菜",
+      "category": "veg",
+      "price": 16,
+      "image": "dishes/v01.jpg",
+      "intro": "大火十几秒就出锅，蒜香足、菜还脆，是桌上最先光盘的那盘。",
+      "tags": ["少油", "快手"],
+      "cookMinutes": 8,
+      "ingredients": [
+        {"name": "油麦菜", "amount": "400g"},
+        {"name": "大蒜", "amount": "4 瓣"},
+        {"name": "盐", "amount": "2g"}
+      ],
+      "steps": [
+        "油麦菜洗净切段，蒜切片",
+        "热锅少油爆香蒜片",
+        "下菜大火快炒到塌秧，调盐立刻出锅"
+      ]
+    },
+    {
+      "id": "v02",
+      "name": "干煸四季豆",
+      "category": "veg",
+      "price": 20,
+      "image": "dishes/v02.jpg",
+      "intro": "四季豆煸到起皱发白，再和肉末、芽菜一起炒，干香有嚼头。",
+      "tags": ["下饭", "微辣"],
+      "cookMinutes": 20,
+      "ingredients": [
+        {"name": "四季豆", "amount": "400g"},
+        {"name": "猪肉末", "amount": "80g"},
+        {"name": "芽菜", "amount": "30g"},
+        {"name": "干辣椒", "amount": "4 个"}
+      ],
+      "steps": [
+        "四季豆掐头去尾掰段，擦干水",
+        "宽油中小火煸到表皮起皱，捞出控油",
+        "留底油炒肉末和芽菜，倒回四季豆，加盐翻匀"
+      ]
+    },
+    {
+      "id": "v03",
+      "name": "麻婆豆腐",
+      "category": "veg",
+      "price": 18,
+      "image": "dishes/v03.jpg",
+      "intro": "嫩豆腐在红汤里颤，花椒面最后撒，麻、辣、烫、香四样齐了。",
+      "tags": ["下饭", "中辣"],
+      "cookMinutes": 20,
+      "ingredients": [
+        {"name": "嫩豆腐", "amount": "400g"},
+        {"name": "牛肉末", "amount": "80g"},
+        {"name": "郫县豆瓣", "amount": "1 勺"},
+        {"name": "花椒面", "amount": "1 小勺"}
+      ],
+      "steps": [
+        "豆腐切块，盐水里泡 5 分钟去豆腥",
+        "炒香豆瓣和牛肉末，加水烧开，下豆腐轻推",
+        "分两次勾芡，出锅撒花椒面和葱花"
+      ]
+    },
+    {
+      "id": "v04",
+      "name": "手撕包菜",
+      "category": "veg",
+      "price": 14,
+      "image": "dishes/v04.jpg",
+      "intro": "包菜用手撕不用刀切，边缘更容易吸味，加干辣椒和醋，脆爽下饭。",
+      "tags": ["快手", "省钱"],
+      "cookMinutes": 10,
+      "ingredients": [
+        {"name": "包菜", "amount": "半颗"},
+        {"name": "干辣椒", "amount": "5 个"},
+        {"name": "大蒜", "amount": "3 瓣"},
+        {"name": "香醋", "amount": "1 勺"}
+      ],
+      "steps": [
+        "包菜手撕成大片，洗净沥干",
+        "热油爆香蒜片和干辣椒",
+        "下包菜大火炒软，沿锅边淋醋，调盐出锅"
+      ]
+    },
+    {
+      "id": "v05",
+      "name": "西红柿炒蛋",
+      "category": "veg",
+      "price": 16,
+      "image": "dishes/v05.jpg",
+      "intro": "鸡蛋炒得蓬松，番茄炒出汁，最后混在一起，汤汁拌饭最好吃。",
+      "tags": ["家常", "快手"],
+      "cookMinutes": 12,
+      "ingredients": [
+        {"name": "番茄", "amount": "3 个"},
+        {"name": "鸡蛋", "amount": "3 个"},
+        {"name": "小葱", "amount": "1 根"}
+      ],
+      "steps": [
+        "鸡蛋加盐打散，热锅热油炒到蓬松盛出",
+        "番茄切块下锅，加一点糖炒出汁",
+        "倒回鸡蛋翻匀，撒葱花出锅"
+      ]
+    },
+    {
+      "id": "v06",
+      "name": "凉拌黄瓜",
+      "category": "veg",
+      "price": 12,
+      "image": "dishes/v06.jpg",
+      "intro": "拍碎的黄瓜比切的更入味，蒜末香醋一拌，夏天必备。",
+      "tags": ["零油", "清爽"],
+      "cookMinutes": 8,
+      "ingredients": [
+        {"name": "黄瓜", "amount": "2 根"},
+        {"name": "大蒜", "amount": "3 瓣"},
+        {"name": "香醋", "amount": "2 勺"},
+        {"name": "香油", "amount": "几滴"}
+      ],
+      "steps": [
+        "黄瓜拍裂切段，加盐腌 5 分钟倒掉水",
+        "蒜末、醋、生抽、一点糖调成料汁",
+        "浇在黄瓜上，滴几滴香油拌匀"
+      ]
+    },
+    {
+      "id": "v07",
+      "name": "蒜蓉西兰花",
+      "category": "veg",
+      "price": 18,
+      "image": "dishes/v07.jpg",
+      "intro": "先焯水再快炒，颜色翠绿，口感脆嫩，蒜香清爽不寡淡。",
+      "tags": ["少油", "高纤维"],
+      "cookMinutes": 12,
+      "ingredients": [
+        {"name": "西兰花", "amount": "1 颗"},
+        {"name": "大蒜", "amount": "5 瓣"},
+        {"name": "盐", "amount": "2g"}
+      ],
+      "steps": [
+        "西兰花切小朵，盐水泡 10 分钟洗净",
+        "水开加一点盐和油，焯 1 分钟捞出过凉",
+        "热油爆香蒜末，下西兰花快炒，调盐出锅"
+      ]
+    },
+    {
+      "id": "v08",
+      "name": "地三鲜",
+      "category": "veg",
+      "price": 20,
+      "image": "dishes/v08.jpg",
+      "intro": "茄子、土豆、青椒三样过油再烧，酱汁浓稠，是东北馆子的必点。",
+      "tags": ["下饭", "家常"],
+      "cookMinutes": 25,
+      "ingredients": [
+        {"name": "茄子", "amount": "1 根"},
+        {"name": "土豆", "amount": "1 个"},
+        {"name": "青椒", "amount": "1 个"},
+        {"name": "大蒜", "amount": "4 瓣"}
+      ],
+      "steps": [
+        "茄子土豆切滚刀块，茄子撒盐腌 10 分钟挤水",
+        "分别把土豆、茄子炸到金黄，青椒过一下油",
+        "炒香蒜末，倒回三样，淋生抽糖醋汁翻匀"
+      ]
+    },
+    {
+      "id": "t01",
+      "name": "番茄蛋汤",
+      "category": "soup",
+      "price": 12,
+      "image": "dishes/t01.jpg",
+      "intro": "番茄炒出沙再加水，蛋液转圈淋进去，蛋花才散得漂亮。",
+      "tags": ["清淡", "快手"],
+      "cookMinutes": 12,
+      "ingredients": [
+        {"name": "番茄", "amount": "2 个"},
+        {"name": "鸡蛋", "amount": "2 个"},
+        {"name": "小葱", "amount": "1 根"}
+      ],
+      "steps": [
+        "番茄切块炒出汁，加两碗水烧开",
+        "蛋液打散，转小火沿锅边慢慢淋入",
+        "等蛋花浮起再搅，调盐撒葱花"
+      ]
+    },
+    {
+      "id": "t02",
+      "name": "冬瓜排骨汤",
+      "category": "soup",
+      "price": 22,
+      "image": "dishes/t02.jpg",
+      "intro": "排骨先焯水再小火炖，冬瓜最后半小时下，汤清味甜不腻。",
+      "tags": ["清淡", "解腻"],
+      "cookMinutes": 70,
+      "ingredients": [
+        {"name": "肋排", "amount": "400g"},
+        {"name": "冬瓜", "amount": "500g"},
+        {"name": "姜", "amount": "3 片"}
+      ],
+      "steps": [
+        "排骨冷水下锅焯水，撇净浮沫",
+        "加姜片和足量热水，小火炖 40 分钟",
+        "下冬瓜块再炖 20 分钟，出锅前调盐"
+      ]
+    },
+    {
+      "id": "t03",
+      "name": "紫菜蛋花汤",
+      "category": "soup",
+      "price": 10,
+      "image": "dishes/t03.jpg",
+      "intro": "三分钟就能喝上，紫菜一泡就开，配一碗白饭刚好。",
+      "tags": ["快手", "省事"],
+      "cookMinutes": 8,
+      "ingredients": [
+        {"name": "紫菜", "amount": "1 小把"},
+        {"name": "鸡蛋", "amount": "1 个"},
+        {"name": "虾皮", "amount": "1 小把"},
+        {"name": "小葱", "amount": "1 根"}
+      ],
+      "steps": [
+        "紫菜撕小块，鸡蛋打散",
+        "水开下紫菜和虾皮煮 2 分钟",
+        "淋入蛋液成蛋花，调盐、滴香油撒葱花"
+      ]
+    },
+    {
+      "id": "t04",
+      "name": "玉米排骨汤",
+      "category": "soup",
+      "price": 24,
+      "image": "dishes/t04.jpg",
+      "intro": "甜玉米和排骨一起炖，汤里带自然的清甜，孩子也爱喝。",
+      "tags": ["清淡", "家常"],
+      "cookMinutes": 80,
+      "ingredients": [
+        {"name": "肋排", "amount": "400g"},
+        {"name": "甜玉米", "amount": "2 根"},
+        {"name": "胡萝卜", "amount": "1 根"},
+        {"name": "姜", "amount": "3 片"}
+      ],
+      "steps": [
+        "排骨焯水洗净，玉米胡萝卜切段",
+        "所有材料下锅，加足量热水",
+        "大火烧开转小火炖 60 分钟，出锅调盐"
+      ]
+    },
+    {
+      "id": "t05",
+      "name": "酸辣汤",
+      "category": "soup",
+      "price": 14,
+      "image": "dishes/t05.jpg",
+      "intro": "豆腐丝、木耳、蛋花在酸辣汤里，胡椒的辣从喉咙暖到胃。",
+      "tags": ["开胃", "微辣"],
+      "cookMinutes": 20,
+      "ingredients": [
+        {"name": "嫩豆腐", "amount": "200g"},
+        {"name": "木耳", "amount": "40g"},
+        {"name": "鸡蛋", "amount": "1 个"},
+        {"name": "香醋", "amount": "2 勺"},
+        {"name": "白胡椒粉", "amount": "1 小勺"}
+      ],
+      "steps": [
+        "豆腐木耳切丝，高汤或清水烧开",
+        "下豆腐木耳煮 3 分钟，加醋、生抽和白胡椒",
+        "勾薄芡，淋蛋液，撒香菜出锅"
+      ]
+    }
+  ]
+}
