@@ -83,7 +83,7 @@ fun CartScreen(state: AppState) {
             } else {
                 LazyColumn(
                     Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 130.dp)
+                    contentPadding = PaddingValues(start = Dimens.Page, end = Dimens.Page, bottom = 130.dp)
                 ) {
                     items(lines, key = { it.dish.id }) { line ->
                         CartRow(

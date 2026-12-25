@@ -67,7 +67,7 @@ fun IngredientScreen(state: AppState) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 8.dp),
+                .padding(horizontal = Dimens.Page, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -85,7 +85,7 @@ fun IngredientScreen(state: AppState) {
 
         LazyColumn(
             Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 12.dp, end = 20.dp, bottom = 32.dp)
+            contentPadding = PaddingValues(start = 12.dp, end = Dimens.Page, bottom = 32.dp)
         ) {
             items(merged, key = { it.name }) { ing ->
                 IngredientRow(

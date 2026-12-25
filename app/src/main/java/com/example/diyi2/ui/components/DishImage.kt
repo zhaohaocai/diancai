@@ -31,17 +31,18 @@ import kotlinx.coroutines.withContext
 
 /**
  * assets 里的菜品照：自己解码 + LruCache，不引 Coil 这类图片库。
- * 解码按 720px 宽降采样，八张图量级的内存占用。
+ * 预合成相邻页后同时在用三页图（约 20 张），缓存给到 24MB 才不会被反复解码回收。
  */
 object DishImageCache {
 
-    private const val MAX_BYTES = 10 * 1024 * 1024
+    private const val MAX_BYTES = 24 * 1024 * 1024
 
     private val cache = object : LruCache<String, Bitmap>(MAX_BYTES) {
         override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount
     }
 
-    suspend fun load(context: Context, path: String, reqWidth: Int = 720): Bitmap? =
+    // 卡片图实际显示宽约 570px（174dp），解到 600 就够，多余的像素只烧内存和上传带宽
+    suspend fun load(context: Context, path: String, reqWidth: Int = 600): Bitmap? =
         withContext(Dispatchers.IO) {
             cache.get(path)?.let { return@withContext it }
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -75,9 +76,10 @@ fun DishImage(
     LaunchedEffect(path) {
         bitmap = DishImageCache.load(context, path)?.asImageBitmap()
     }
+    // 淡入只留 90ms：横滑时一屏七张图同时淡入，时间越长离屏合成帧越多，手感就越沉
     val alpha by animateFloatAsState(
         targetValue = if (bitmap != null) 1f else 0f,
-        animationSpec = tween(durationMillis = 220),
+        animationSpec = tween(durationMillis = 90),
         label = "fade"
     )
     Box(

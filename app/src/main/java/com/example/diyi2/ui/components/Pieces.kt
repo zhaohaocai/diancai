@@ -136,6 +136,16 @@ private fun StepButton(symbol: String, onClick: () -> Unit) {
     }
 }
 
+/** 区块标题：详情页、个人页、相似页共用同一套样式，保证视觉对齐。 */
+@Composable
+fun SectionTitle(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold
+    )
+}
+
 /** 页面通用顶栏：返回 + 标题 + 右侧动作。 */
 @Composable
 fun SimpleTopBar(

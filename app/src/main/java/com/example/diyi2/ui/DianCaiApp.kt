@@ -18,7 +18,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 /**
- * 路由就四页，用 when 足够，不引导航库。
+ * 路由就用一个 when，页面数量还没多到需要导航库。
  */
 @Composable
 fun DianCaiApp() {
@@ -47,6 +47,8 @@ fun DianCaiApp() {
             when (val screen = state.screen) {
                 Screen.Menu -> MenuScreen(state)
                 is Screen.Detail -> DishDetailScreen(state, screen.dishId) { state.back() }
+                is Screen.Similar -> SimilarScreen(state, screen.targetId) { state.back() }
+                is Screen.ProfilePage -> ProfileSectionScreen(state, screen.entry)
                 Screen.Cart -> CartScreen(state)
                 Screen.Ingredients -> IngredientScreen(state)
             }
@@ -56,7 +58,7 @@ fun DianCaiApp() {
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(bottom = 96.dp, start = 16.dp, end = 16.dp)
+                    .padding(bottom = 20.dp, start = 16.dp, end = 16.dp)
             )
         }
     }

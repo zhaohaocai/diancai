@@ -13,8 +13,8 @@ android {
         applicationId = "com.example.diyi2"
         minSdk = 37
         targetSdk = 37
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 4
+        versionName = "3.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

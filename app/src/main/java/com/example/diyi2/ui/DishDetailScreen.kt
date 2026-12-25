@@ -39,6 +39,7 @@ import com.example.diyi2.model.MenuDish
 import com.example.diyi2.ui.components.DishImage
 import com.example.diyi2.ui.components.HairlineDivider
 import com.example.diyi2.ui.components.PriceText
+import com.example.diyi2.ui.components.SectionTitle
 import com.example.diyi2.ui.components.Stepper
 import com.example.diyi2.ui.components.TagChip
 
@@ -83,9 +84,9 @@ fun DishDetailScreen(state: AppState, dishId: String, onBack: () -> Unit) {
             Column(
                 Modifier
                     .offset(y = (-24).dp)
-                    .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                    .clip(RoundedCornerShape(topStart = Dimens.CornerSheet, topEnd = Dimens.CornerSheet))
                     .background(MaterialTheme.colorScheme.background)
-                    .padding(horizontal = 20.dp)
+                    .padding(horizontal = Dimens.Page)
             ) {
                 Spacer(Modifier.height(22.dp))
                 Row(verticalAlignment = Alignment.Bottom) {
@@ -186,15 +187,6 @@ fun DishDetailScreen(state: AppState, dishId: String, onBack: () -> Unit) {
 }
 
 @Composable
-private fun SectionTitle(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.titleMedium,
-        fontWeight = FontWeight.Bold
-    )
-}
-
-@Composable
 private fun AddBar(
     dish: MenuDish,
     qty: Int,
@@ -212,7 +204,7 @@ private fun AddBar(
             Modifier
                 .fillMaxWidth()
                 .navigationBarsPadding()
-                .padding(horizontal = 20.dp, vertical = 12.dp),
+                .padding(horizontal = Dimens.Page, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column {

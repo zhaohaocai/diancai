@@ -6,6 +6,7 @@
 *.idsig
 *.hprof
 /output-metadata.json
+/app/release/
 
 # ===== 签名与密钥：绝不入库 =====
 *.jks
