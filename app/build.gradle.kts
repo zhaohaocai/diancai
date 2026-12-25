@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.diyi2"
-        minSdk = 37
+        minSdk = 26
         targetSdk = 37
         versionCode = 4
         versionName = "3.1"

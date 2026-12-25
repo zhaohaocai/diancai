@@ -63,7 +63,7 @@ V1 是按膳食指南算配餐，这一版换成点菜软件：**一本带照片
 
 - APK：`app\build\outputs\apk\debug\app-debug.apk`（约 30MB，其中 1.4MB 是 28 张菜品照）
 - 装到手机：`adb install -r app-debug.apk`
-- `minSdk = targetSdk = compileSdk = 37`，Android 17 可直接装；V1 与本版可同装。
+- `minSdk = 26`（Android 8.0 起可装）、`targetSdk = compileSdk = 37`（在 Android 17 上按新规范运行）；V1 与本版可同装。
 
 **真机日常用哪个包**：用 `dist\今晚点菜-3.1-流畅版.apk`（3.6MB，由 benchmark 构建导出，开了 R8 全程序优化）。
 debug 包只给开发期自测 —— 它没有优化、体积 32MB，横向滑动的 P99 是 150ms，肉眼能看出顿；同一个界面在优化包里 P99 只有 36–42ms。两个包 applicationId 与签名相同，直接覆盖安装，购物单和喜欢/历史都不会丢。
